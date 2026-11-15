@@ -12,7 +12,7 @@ The public marketing site for **NobleBid**, an online auction platform. It is a 
 | Route | What it is |
 |---|---|
 | `/` | Landing page: hero, live auction teasers (from the API, hidden if it is down), value props, how-it-works steps, call to action |
-| `/how-it-works` | Bidding and selling guide, fees (commission read from the API), anti-sniping, FAQ |
+| `/how-it-works` | Bidding and selling guide, bidding options (maximum bids, reserve price, Buy It Now), fees (commission read from the API), anti-sniping, FAQ |
 | `/about` | What NobleBid is and why people trust it |
 | `/contact` | Contact form (client island) that posts to the API |
 | `/pages/[slug]` | Legal pages (`terms-conditions`, `privacy-policy`, `refund-policy`), server-rendered from the API |
