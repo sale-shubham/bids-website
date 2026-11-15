@@ -1,0 +1,41 @@
+name: Build on PR
+
+# Runs on every pull request into dev or main. Lint and typecheck run as their
+# own steps so a failure is named, then the production build runs with
+# placeholder public env vars (every NEXT_PUBLIC_* var has a default in
+# src/constants/, and every server fetch fails soft, so no backend is needed).
+
+on:
+  pull_request:
+    branches:
+      - dev
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_API_URL: https://api.example.com
+      NEXT_PUBLIC_APP_URL: https://app.example.com
+      NEXT_PUBLIC_SITE_URL: https://www.example.com
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
