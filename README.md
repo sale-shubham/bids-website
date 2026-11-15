@@ -4,7 +4,7 @@ The public marketing site for **NobleBid**, an online auction platform. It is a 
 
 | Environment | Site | App | API |
 |---|---|---|---|
-| Production (`main`) | `https://noblebids.shubsale.in` | `https://bidsapp.shubsale.in` | `https://bidsapi.shubsale.in` |
+| Live (`main`) | `https://noblebids.shubsale.in` | `https://bidsapp.shubsale.in` (bids-app, branch `dev`) | `https://bidsapi.shubsale.in` (bids-api, stage `dev`) |
 | Local | `http://localhost:3000` | `http://localhost:3002` | `http://localhost:4000` |
 
 ## Pages
