@@ -32,9 +32,9 @@ To attach the custom domain: Amplify, Domain management, add `shubsale.in`, map 
 
 ## CORS
 
-The contact form calls `POST {API}/contact` straight from the browser. bids-api must list each site origin (`https://noblebids.shubsale.in` and `http://localhost:3000`) in its allowed `CORS_ORIGINS`. No cookies are sent.
+The contact form calls `POST {API}/contact` straight from the browser. bids-api must list each site origin (`https://noblebids.shubsale.in` and `http://localhost:3000`) in the API's API Gateway CORS list (`provider.httpApi.cors.allowedOrigins` in bids-api `serverless.yml`) and in its `CORS_ORIGINS` (used by Express for local dev). No cookies are sent.
 
-Done 2026-11-15: the API's `CORS_ORIGINS` is `https://bidsapp.shubsale.in,https://noblebids.shubsale.in`, so the contact form passes CORS. The API's `WEBSITE_URL` is also set to `https://noblebids.shubsale.in` (email support links use it from the first API deploy that includes that code).
+Done 2026-11-15: the API's `CORS_ORIGINS` (and, since the API Gateway CORS change, `allowedOrigins`) is `https://bidsapp.shubsale.in,https://noblebids.shubsale.in`, so the contact form passes CORS. The API's `WEBSITE_URL` is also set to `https://noblebids.shubsale.in` (email support links use it from the first API deploy that includes that code).
 
 ## CI
 
