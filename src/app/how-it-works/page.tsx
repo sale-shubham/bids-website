@@ -20,11 +20,26 @@ const BIDDER_STEPS = [
   ],
   [
     'Place your bid',
-    'Bid at least the minimum increment above the current price. You will see the bid history and countdown update live.',
+    'Bid at least the minimum increment above the current price, or enter a maximum bid and let NobleBid bid for you up to that amount. You will see the bid history and countdown update live.',
   ],
   [
     'Win and connect',
-    'When the clock ends, the highest bidder wins. You and the seller then get each other’s contact details to arrange payment and delivery.',
+    'When the clock ends, the highest bidder wins, as long as the reserve is met. If you used Buy It Now, you have already won. You and the seller then get each other’s contact details to arrange payment and delivery.',
+  ],
+];
+
+const BIDDING_OPTIONS = [
+  [
+    'Maximum bids',
+    'Enter the most you are willing to pay. NobleBid bids for you, only as much as needed to keep you in the lead, up to your maximum. Other bidders never see your maximum, and if someone else’s maximum is higher, you are told right away.',
+  ],
+  [
+    'Reserve price',
+    'Some sellers set a hidden minimum price. The listing shows “Reserve not met” or “Reserve met” so you always know where bidding stands. If bidding ends below the reserve, the item is not sold and nobody pays.',
+  ],
+  [
+    'Buy It Now',
+    'Some listings have a fixed price you can pay to win instantly. The option disappears once anyone places a bid.',
   ],
 ];
 
@@ -55,6 +70,18 @@ const FAQ = [
   [
     'Can a seller edit a listing?',
     'Only until the first bid is placed. After that, the listing is locked so bidders can trust what they bid on.',
+  ],
+  [
+    'How does a maximum bid work?',
+    'Enter the most you are willing to pay and NobleBid bids for you, only as much as needed to keep you in the lead, up to your maximum. Your maximum stays private. If two maximums are equal, whoever set theirs first wins.',
+  ],
+  [
+    'What does “Reserve not met” mean?',
+    'The seller has set a hidden minimum price that bidding has not reached yet. If the auction ends below the reserve, the item is not sold and nobody pays.',
+  ],
+  [
+    'When does Buy It Now disappear?',
+    'As soon as anyone places a bid. Until then, you can pay the fixed Buy It Now price to win the item straight away.',
   ],
   ['What if I have a problem?', 'Use the contact page and our team will get back to you.'],
 ];
@@ -100,6 +127,8 @@ export default async function HowItWorksPage() {
           <Steps title="If you are bidding" steps={BIDDER_STEPS} />
           <Steps title="If you are selling" steps={SELLER_STEPS} />
         </div>
+
+        <Steps title="Bidding options" steps={BIDDING_OPTIONS} />
 
         <section className="space-y-4" aria-labelledby="fees">
           <h2 id="fees" className="text-2xl font-bold">

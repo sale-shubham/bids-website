@@ -5,6 +5,7 @@ export const LEGAL_PAGES = [
   { slug: 'terms-conditions', name: 'Terms and Conditions' },
   { slug: 'privacy-policy', name: 'Privacy Policy' },
   { slug: 'refund-policy', name: 'Refund Policy' },
+  { slug: 'prohibited-items', name: 'Prohibited items' },
 ] as const;
 
 export type LegalPageSlug = (typeof LEGAL_PAGES)[number]['slug'];

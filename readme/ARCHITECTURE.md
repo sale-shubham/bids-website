@@ -26,7 +26,7 @@ Every page fails soft. If the API is down, the home page hides the auction tease
 
 Defined in `.env.example`, read only in `src/constants/urls.ts` and `src/constants/site.ts`.
 
-| Variable | Default | Production |
+| Variable | Default | Live (Amplify `main`) |
 |---|---|---|
 | `NEXT_PUBLIC_API_URL` | `http://localhost:4000` | `https://bidsapi.shubsale.in` |
 | `NEXT_PUBLIC_APP_URL` | `http://localhost:3002` | `https://bidsapp.shubsale.in` |

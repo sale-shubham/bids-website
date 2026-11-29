@@ -19,8 +19,8 @@ Public marketing site for NobleBid. Next.js 16 App Router, Server Components by 
 
 ## Branches
 
-- `main`: production, deployed to `https://noblebids.shubsale.in`
-- `dev`: integration branch, deployed to the Amplify default URL
+- `main`: the Amplify production branch, deployed to `https://noblebids.shubsale.in` (Amplify app `bids-website`, id `d5qzi1mgsn3gy`)
+- `dev`: integration branch; not connected in Amplify, so it has no deployment
 
 Pull requests target `dev`; a release PR goes from `dev` to `main`. CI runs on both.
 
