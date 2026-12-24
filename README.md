@@ -78,7 +78,7 @@ npm run seed:demo        # full demo data set (deletes and recreates earlier dem
 npm run seed:demo:live   # only adds fresh live and upcoming auctions
 ```
 
-New auctions appear within about a minute, because the home page caches the API response for 60 seconds.
+New auctions usually appear within a few minutes: the home page caches the API response for 60 seconds, and the first visits after that can still get the old copy while the page refreshes.
 
 ## Environment variables
 
