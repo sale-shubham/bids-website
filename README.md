@@ -69,6 +69,17 @@ npm run dev                  # http://localhost:3000
 
 For live auction teasers, the contact form and legal pages, run `bids-api` on port 4000 (and allow `http://localhost:3000` in its CORS settings for the contact form).
 
+### Demo auctions
+
+This repo holds no seed data: the home page shows whatever `GET /auctions/home` returns, and hides the "Live now" section when there are no live auctions. To fill it, run one of these in [bids-api](https://github.com/sale-shubham/bids-api):
+
+```bash
+npm run seed:demo        # full demo data set (deletes and recreates earlier demo data)
+npm run seed:demo:live   # only adds fresh live and upcoming auctions
+```
+
+New auctions appear within about a minute, because the home page caches the API response for 60 seconds.
+
 ## Environment variables
 
 All are public (`NEXT_PUBLIC_*`) and inlined at build time. See `.env.example`.
